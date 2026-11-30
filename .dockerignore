@@ -1,0 +1,12 @@
+**/.DS_Store
+**/__pycache__/
+**/*.pyc
+.git/
+**/.venv/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+backend/static/
+backend/data/
+backend/reports/
+backend/artifacts/emb_cache/

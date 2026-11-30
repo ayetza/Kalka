@@ -1,0 +1,601 @@
+id,reference,input,label
+1766,An old man is reading a book on the street.,A senior man is looking at a book in the street.,1
+2575,A girl is playing soccer in the park.,"Outdoors in a park, a young girl is playing a ball game.",1
+2850,A child is swimming at school.,A child is reading a book at school.,0
+948,A man is riding a bike at school.,Some man is riding a bike at school.,1
+2488,A boy is cooking dinner on a red bridge.,A boy is eating lunch on a red bridge.,0
+325,A teenager is sleeping in the kitchen.,"At home in the kitchen, a teen is resting.",1
+1063,An old man is playing soccer at school.,An aged man is playing soccer at school.,1
+1209,A boy is jumping on a skateboard on the street.,A boy does a skateboard trick.,1
+322,A child is swimming at school.,A little one is swimming.,0
+1951,A man is cooking dinner on a red bridge.,Some man is cooking dinner on a red bridge.,1
+2118,A teenager is swimming on the street.,A teenager is cooking dinner on the street.,0
+701,An old man is swimming in the kitchen.,An old man is in the water in a kitchen.,1
+2751,A boy is swimming on the street.,A woman is swimming in the kitchen.,0
+2397,A child is eating lunch in the park.,A little one eats food outdoors in a park.,1
+2324,A woman is sleeping near the beach.,Some woman is resting.,1
+1357,An old man is eating lunch in the kitchen.,"At home in the kitchen, an aged man is eating lunch.",1
+2600,A man is cooking dinner at school.,A child is cooking dinner in the park.,0
+174,An old man is cooking dinner near the beach.,A girl is eating lunch on a red bridge.,1
+451,An old man is eating lunch on the street.,An elderly man is eating lunch on the street.,1
+2750,A teenager is swimming in the kitchen.,An adolescent is swimming at home in the kitchen.,1
+740,A dog is playing soccer on the street.,A dog is cooking dinner at school.,0
+1556,A boy is reading a book in the park.,A boy is looking at a book at the park.,1
+1785,A child is jumping on a skateboard in the kitchen.,A kid is jumping on a skateboard in the kitchen.,1
+2093,A dog is playing soccer on a red bridge.,A puppy is playing soccer on top of a bridge.,1
+909,A man is reading a book on the street.,A man is jumping on a skateboard on the street.,0
+724,An old man is playing soccer on the street.,A boy is reading a book in the kitchen.,0
+365,A teenager is eating lunch in the park.,A dog is playing soccer in the kitchen.,0
+2743,A woman is riding a bike in the park.,"In the park, some woman rides a bicycle.",1
+743,A child is eating lunch in the park.,"Outdoors in a park, a kid is eating lunch.",1
+522,A child is riding a bike at school.,A boy is riding a bike at school.,0
+850,A teenager is jumping on a skateboard in the park.,A young person is jumping on a skateboard.,1
+2487,A boy is swimming in the park.,A boy is cooking dinner in the park.,0
+2947,A girl is reading a book on the street.,A girl is sleeping on the street.,0
+2865,A dog is sleeping at school.,A pet dog is sleeping at school.,1
+1304,A boy is playing soccer on a red bridge.,A boy is swimming on a red bridge.,0
+896,A woman is cooking dinner on a red bridge.,"On a red bridge, a female is making food.",1
+865,A boy is cooking dinner in the kitchen.,A boy is cooking dinner.,1
+2106,A girl is eating lunch in the kitchen.,A girl is sleeping in the kitchen.,0
+1657,A man is cooking dinner on a red bridge.,A man is playing soccer on a red bridge.,0
+2722,A dog is sleeping in the park.,"In the park, a dog is resting.",1
+2955,A woman is playing soccer in the kitchen.,Some woman is playing soccer.,1
+2805,A man is riding a bike at school.,A dog is jumping on a skateboard at school.,0
+2775,A dog is riding a bike on a red bridge.,A small dog is on a bicycle over a red bridge.,1
+118,A boy is jumping on a skateboard at school.,A male child is jumping on a skateboard.,1
+171,A man is swimming on the street.,A guy is taking a swim on the street.,1
+2961,A woman is jumping on a skateboard on the street.,A female rides a skateboard on the street.,1
+1913,A man is swimming near the beach.,A girl is riding a bike on the street.,0
+1879,A teenager is eating lunch in the kitchen.,"In the kitchen, a teenager is having a meal.",1
+808,An old man is playing soccer in the kitchen.,An elderly man is kicking a ball in a kitchen.,1
+529,A woman is jumping on a skateboard in the kitchen.,A girl is swimming on the street.,0
+1953,A man is riding a bike on the street.,Some man rides a bicycle outside on a road.,1
+388,A woman is riding a bike near the beach.,A lady is cycling.,1
+441,A dog is reading a book on the street.,A dog is jumping on a skateboard on the street.,0
+872,A teenager is eating lunch on a red bridge.,A woman is riding a bike on a red bridge.,0
+2964,A woman is playing soccer on a red bridge.,A woman is sleeping on a red bridge.,0
+424,A woman is jumping on a skateboard near the beach.,"At the shore, a woman does a skateboard trick.",1
+2606,A teenager is riding a bike near the beach.,A young person is cycling near the beach.,1
+2657,An old man is riding a bike on a red bridge.,"On top of a bridge, a senior man is riding a bike.",1
+1781,A boy is swimming in the kitchen.,"At home in the kitchen, a kid is swimming.",1
+26,A dog is eating lunch in the kitchen.,A small dog is eating lunch inside the kitchen.,1
+150,A child is riding a bike at school.,A young child rides a bicycle in a school.,1
+1996,An old man is playing soccer at school.,An aged man is playing a ball game.,1
+2746,A teenager is reading a book in the kitchen.,"In a kitchen, a young person reads a novel.",1
+2446,A man is riding a bike near the beach.,A male rides a bicycle close to the beach.,1
+1548,A dog is eating lunch on the street.,A dog is reading a book in the park.,0
+2038,An old man is swimming in the park.,A girl is playing soccer at school.,0
+2954,A teenager is playing soccer at school.,A young person plays football inside the school.,1
+2949,An old man is riding a bike in the kitchen.,A dog is swimming on a red bridge.,0
+1784,A woman is riding a bike near the beach.,"Close to the beach, a woman rides a bicycle.",1
+729,An old man is cooking dinner in the park.,An aged man prepares a meal in a green park.,1
+2227,A boy is eating lunch in the park.,A young boy eats food.,1
+2116,A dog is swimming at school.,A child is jumping on a skateboard at school.,0
+1301,An old man is jumping on a skateboard on a red bridge.,An old man is eating lunch on a red bridge.,0
+1980,A woman is cooking dinner in the park.,A woman is cooking dinner.,1
+1216,A woman is sleeping in the park.,A woman is jumping on a skateboard in the park.,0
+1196,A man is jumping on a skateboard in the park.,A child is swimming at school.,0
+1358,A woman is eating lunch near the beach.,A woman is jumping on a skateboard near the beach.,0
+1807,A teenager is cooking dinner in the park.,A teenager cooks at the park.,1
+2358,A girl is playing soccer on a red bridge.,A young girl is kicking a ball.,1
+1087,A man is jumping on a skateboard near the beach.,"At the shore, a man is jumping on a skateboard.",1
+1103,A dog is reading a book at school.,A girl is swimming in the park.,0
+2078,A child is jumping on a skateboard near the beach.,A young child is skateboarding.,1
+1956,An old man is playing soccer on the street.,A senior man is playing a ball game.,1
+2948,A woman is eating lunch at school.,A woman is eating lunch in a school.,1
+2516,A child is reading a book near the beach.,A child is swimming near the beach.,0
+1017,A woman is eating lunch near the beach.,A woman is having lunch near the beach.,1
+2143,A child is riding a bike on a red bridge.,A child is cooking dinner on a red bridge.,0
+2484,A teenager is reading a book in the kitchen.,A teenager is looking at a book in the kitchen.,1
+288,A boy is swimming in the park.,A boy swims.,1
+986,A woman is reading a book in the kitchen.,A woman is riding a bike in the kitchen.,0
+2587,A man is playing soccer near the beach.,A man is cooking dinner near the beach.,0
+1407,An old man is cooking dinner in the kitchen.,An old man cooks.,1
+222,A woman is sleeping on the street.,A woman is sleeping on the street.,1
+2810,A teenager is playing soccer at school.,A teenager is riding a bike on a red bridge.,0
+1919,A child is playing soccer on a red bridge.,A teenager is eating lunch on the street.,0
+72,A woman is riding a bike near the beach.,A woman is swimming in the park.,0
+2795,A boy is sleeping in the kitchen.,A young boy is resting.,1
+2021,A child is playing soccer near the beach.,A man is swimming on a red bridge.,0
+23,A girl is swimming in the kitchen.,A girl is taking a swim.,1
+1520,A girl is reading a book on a red bridge.,A girl is eating lunch on a red bridge.,0
+1350,A child is eating lunch at school.,A woman is eating lunch in the park.,0
+1653,An old man is swimming at school.,An aged man is taking a swim.,1
+945,A woman is eating lunch at school.,A woman is reading a book at school.,0
+2835,A girl is swimming near the beach.,A kid is swimming at the shore.,1
+1277,A dog is swimming on a red bridge.,A teenager is riding a bike in the kitchen.,0
+770,A teenager is eating lunch on a red bridge.,A child is eating lunch on a red bridge.,0
+460,An old man is swimming on the street.,A boy is cooking dinner in the park.,0
+2824,A child is eating lunch on a red bridge.,A little one eats food on a red bridge.,1
+758,A boy is cooking dinner on the street.,A male child prepares a meal.,1
+2026,A boy is swimming at school.,A boy is sleeping at school.,0
+2684,A man is cooking dinner at school.,A man is reading a book on a red bridge.,0
+1706,A dog is playing soccer on the street.,A puppy plays football on the street.,1
+2586,A boy is jumping on a skateboard near the beach.,A boy is eating lunch near the beach.,0
+1699,A girl is eating lunch on a red bridge.,A girl is playing soccer on a red bridge.,0
+1594,An old man is eating lunch on the street.,An aged man is eating lunch.,1
+1314,A dog is reading a book on a red bridge.,A dog is riding a bike on a red bridge.,0
+2293,A boy is riding a bike in the park.,"At the park, a male child is cycling.",1
+1364,A dog is swimming in the kitchen.,A teenager is jumping on a skateboard near the beach.,0
+332,A dog is sleeping at school.,A puppy is asleep at the classroom.,1
+1580,A woman is cooking dinner on the street.,A woman cooks on a city street.,1
+2693,An old man is riding a bike in the kitchen.,An elderly man is riding a bike inside the kitchen.,1
+2742,A woman is jumping on a skateboard in the kitchen.,A woman is reading a book in the kitchen.,0
+2674,A boy is reading a book on the street.,"On a city street, a young boy is reading.",1
+2353,A boy is eating lunch on the street.,A boy is swimming on the street.,0
+2879,A woman is riding a bike on the street.,An old man is cooking dinner on the street.,0
+1476,A boy is sleeping at school.,"In a school, a boy is sleeping.",1
+1758,An old man is cooking dinner in the kitchen.,A child is cooking dinner near the beach.,0
+1455,A boy is swimming near the beach.,A boy is cooking dinner near the beach.,0
+2970,A child is sleeping in the park.,"In a green park, a young child takes a nap.",1
+737,A child is playing soccer at school.,A girl is cooking dinner at school.,0
+1269,A man is riding a bike near the beach.,A man is riding a bike.,0
+1643,A girl is eating lunch near the beach.,A girl is jumping on a skateboard near the beach.,0
+180,A teenager is jumping on a skateboard near the beach.,An adolescent is jumping on a skateboard by the ocean.,1
+2289,An old man is jumping on a skateboard at school.,A man is sleeping near the beach.,0
+393,A man is jumping on a skateboard on a red bridge.,An old man is playing soccer near the beach.,1
+2385,A child is reading a book in the park.,A child is reading a book.,1
+876,A girl is swimming on the street.,A young girl swims on the street.,1
+884,A girl is cooking dinner near the beach.,A boy is sleeping near the beach.,0
+659,A woman is swimming near the beach.,A lady is swimming close to the beach.,1
+2195,A boy is riding a bike in the kitchen.,A boy is riding a bike in the kitchen.,1
+2349,A woman is jumping on a skateboard on the street.,A woman is playing soccer on the street.,0
+2909,A woman is reading a book near the beach.,"Near the beach, a woman is looking at a book.",0
+2158,A boy is playing soccer in the kitchen.,A boy is sleeping in the kitchen.,0
+1074,A teenager is reading a book at school.,A girl is playing soccer on a red bridge.,0
+1908,A man is eating lunch near the beach.,Some man eats food by the ocean.,1
+1353,A dog is sleeping on the street.,"Outside on a road, a dog takes a nap.",1
+1822,An old man is jumping on a skateboard at school.,"Inside the school, a senior man rides a skateboard.",1
+2291,A woman is reading a book in the park.,A woman is cooking dinner in the park.,1
+1158,A girl is reading a book on a red bridge.,"Over a red bridge, a girl is looking at a book.",1
+2712,A boy is sleeping at school.,A boy is cooking dinner in the park.,0
+891,A man is riding a bike in the kitchen.,A teenager is sleeping in the kitchen.,0
+342,A woman is riding a bike on the street.,"On the street, a lady is riding a bike.",1
+1175,A dog is swimming in the kitchen.,A woman is swimming in the kitchen.,0
+888,An old man is jumping on a skateboard on a red bridge.,An old man does a skateboard trick on top of a bridge.,1
+43,A dog is reading a book on a red bridge.,A dog is cooking dinner on a red bridge.,0
+702,A teenager is riding a bike at school.,A teen rides a bicycle at school.,1
+1899,A child is cooking dinner near the beach.,A little one is cooking dinner.,1
+1820,A dog is eating lunch in the kitchen.,A dog is jumping on a skateboard in the kitchen.,1
+44,A man is cooking dinner on a red bridge.,A man prepares a meal.,0
+2619,A woman is jumping on a skateboard at school.,A woman is sleeping at school.,0
+2803,A teenager is swimming on a red bridge.,A teenager is jumping on a skateboard on a red bridge.,0
+2726,A boy is sleeping on the street.,A child is jumping on a skateboard on a red bridge.,0
+2067,A boy is eating lunch on a red bridge.,A boy is riding a bike on a red bridge.,0
+65,An old man is eating lunch in the park.,"Outdoors in a park, a senior man eats food.",1
+793,A boy is eating lunch in the park.,A kid is having a meal at the park.,1
+2217,A man is playing soccer at school.,"At school, a male is playing soccer.",1
+1817,A boy is sleeping in the park.,A male child is resting at the park.,0
+806,An old man is playing soccer in the kitchen.,"At home in the kitchen, a senior man is kicking a ball.",1
+440,A woman is reading a book in the park.,A woman is swimming in the park.,0
+476,A girl is sleeping at school.,A young girl is sleeping inside the school.,1
+398,A girl is cooking dinner on the street.,A girl is riding a bike on the street.,0
+2696,A dog is jumping on a skateboard in the kitchen.,A dog is jumping on a skateboard at home in the kitchen.,1
+2829,A dog is riding a bike on the street.,A dog is eating lunch on the street.,0
+651,A boy is sleeping in the park.,A woman is reading a book in the kitchen.,0
+1915,A man is eating lunch on a red bridge.,"On a red bridge, a guy is eating lunch.",1
+232,A teenager is reading a book on a red bridge.,A teenager reads a novel on a red bridge.,1
+2567,A man is jumping on a skateboard near the beach.,A man is riding a bike near the beach.,1
+1600,A dog is reading a book near the beach.,"Close to the beach, a dog is reading.",0
+1264,A girl is playing soccer near the beach.,An old man is eating lunch near the beach.,0
+1487,A woman is riding a bike in the kitchen.,A woman is jumping on a skateboard in the kitchen.,0
+559,An old man is swimming at school.,A girl is eating lunch on a red bridge.,0
+681,A girl is jumping on a skateboard on the street.,A kid does a skateboard trick on a city street.,1
+2662,A girl is playing soccer at school.,A man is cooking dinner in the kitchen.,0
+1397,An old man is jumping on a skateboard on a red bridge.,"On a bridge, an elderly man rides a skateboard.",1
+877,A child is cooking dinner on the street.,A teenager is cooking dinner in the kitchen.,0
+404,A woman is reading a book on the street.,A teenager is sleeping at school.,0
+2933,A child is reading a book in the kitchen.,A girl is sleeping at school.,0
+39,An old man is sleeping on the street.,An aged man is sleeping in the street.,1
+2469,A dog is swimming in the park.,A man is cooking dinner at school.,0
+2834,A girl is eating lunch near the beach.,A girl is reading a book near the beach.,0
+954,A child is playing soccer on a red bridge.,"On a red bridge, a kid is playing soccer.",1
+2609,A man is eating lunch on a red bridge.,A man is riding a bike on a red bridge.,0
+229,An old man is swimming in the kitchen.,An old man is swimming inside the kitchen.,1
+2390,A dog is jumping on a skateboard at school.,A puppy rides a skateboard in a school.,1
+390,A child is sleeping on a red bridge.,A kid is resting on a red bridge.,1
+2899,A dog is reading a book on the street.,A dog is playing soccer on the street.,0
+2672,A teenager is jumping on a skateboard in the kitchen.,"At home in the kitchen, a teenager does a skateboard trick.",1
+1067,A dog is sleeping in the kitchen.,A pet dog is sleeping in a kitchen.,1
+2017,A boy is jumping on a skateboard near the beach.,A boy is eating lunch near the beach.,0
+2876,A teenager is reading a book in the park.,"In the park, a teenager reads a novel.",1
+2395,A dog is swimming on the street.,A dog swims in the street.,1
+2263,A boy is riding a bike near the beach.,A teenager is reading a book at school.,0
+2243,A child is playing soccer near the beach.,A woman is cooking dinner at school.,0
+401,A woman is sleeping on a red bridge.,A teenager is swimming at school.,0
+2990,A dog is riding a bike in the kitchen.,A pet dog is cycling.,1
+1615,A boy is cooking dinner at school.,A young boy cooks.,1
+477,A boy is jumping on a skateboard at school.,A boy is playing soccer at school.,0
+183,A child is playing soccer on the street.,A child is swimming on the street.,0
+1132,A boy is swimming in the kitchen.,A boy is jumping on a skateboard in the kitchen.,0
+1105,A man is sleeping at school.,An old man is cooking dinner on the street.,0
+2515,A dog is eating lunch in the kitchen.,A pet dog is eating lunch.,1
+2816,An old man is reading a book on the street.,An old man is sleeping on the street.,0
+736,A girl is eating lunch in the park.,A girl is riding a bike in the park.,0
+982,A woman is cooking dinner at school.,A woman is jumping on a skateboard at school.,0
+2808,A teenager is cooking dinner in the park.,A teenager is playing soccer in the park.,0
+2739,A boy is jumping on a skateboard at school.,A boy is reading a book at school.,0
+2129,A girl is jumping on a skateboard in the kitchen.,"At home in the kitchen, a female child is skateboarding.",1
+2509,A child is playing soccer in the park.,A child is cooking dinner in the park.,0
+2539,A boy is playing soccer in the kitchen.,A young boy is kicking a ball.,1
+2770,A girl is eating lunch on a red bridge.,A girl is having a meal.,1
+2500,An old man is eating lunch at school.,An aged man is having a meal in a school.,1
+2084,A girl is eating lunch in the park.,A girl is swimming in the park.,0
+495,A child is playing soccer in the park.,A little one plays football in a green park.,0
+395,A girl is eating lunch near the beach.,A girl is reading a book near the beach.,0
+1921,A girl is jumping on a skateboard in the park.,"In the park, a girl is skateboarding.",0
+2661,A child is cooking dinner in the kitchen.,A child is eating lunch in the kitchen.,0
+1796,A child is reading a book in the kitchen.,"At home in the kitchen, a kid is reading a book.",1
+1608,A teenager is jumping on a skateboard at school.,A teenager is sleeping at school.,0
+2760,An old man is reading a book near the beach.,A man is sleeping in the kitchen.,0
+2306,A child is eating lunch on a red bridge.,A woman is reading a book near the beach.,0
+1897,A girl is playing soccer in the kitchen.,A girl is playing a ball game in the kitchen.,1
+1703,A dog is reading a book on a red bridge.,A dog is playing soccer on a red bridge.,0
+980,A boy is sleeping at school.,"In a school, a male child is resting.",1
+984,A teenager is sleeping at school.,A man is jumping on a skateboard on a red bridge.,0
+2883,A girl is reading a book in the park.,A young girl is looking at a book outdoors in a park.,1
+1474,An old man is riding a bike near the beach.,A man is swimming in the kitchen.,0
+2031,A woman is swimming near the beach.,"At the shore, a female is taking a swim.",1
+2538,A teenager is riding a bike on a red bridge.,A teenager is playing soccer on a red bridge.,0
+62,A man is swimming near the beach.,A girl is jumping on a skateboard in the kitchen.,0
+1909,A child is cooking dinner near the beach.,"Near the beach, a child prepares a meal.",1
+2099,A child is riding a bike at school.,A woman is playing soccer on a red bridge.,0
+771,A woman is riding a bike near the beach.,A woman is jumping on a skateboard near the beach.,0
+1583,A boy is cooking dinner at school.,A young boy is cooking dinner inside the school.,0
+1442,An old man is sleeping in the park.,A senior man is asleep in the park.,1
+1853,A boy is swimming in the kitchen.,A boy is eating lunch in the kitchen.,0
+2520,A man is reading a book near the beach.,Some man is reading by the ocean.,1
+1904,A dog is playing soccer on the street.,A small dog is playing soccer on a city street.,1
+2694,A man is cooking dinner on a red bridge.,A child is playing soccer at school.,0
+87,A man is playing soccer on a red bridge.,A man is riding a bike on a red bridge.,0
+2659,A woman is jumping on a skateboard on a red bridge.,Some woman is skateboarding.,1
+612,A child is swimming on the street.,A child is cooking dinner in the park.,1
+2923,A teenager is reading a book on a red bridge.,A teen is looking at a book over a red bridge.,1
+2550,A teenager is cooking dinner on a red bridge.,A young person is making food on a bridge.,1
+798,A girl is riding a bike on a red bridge.,A girl is cycling.,1
+1527,A dog is eating lunch on the street.,A puppy is having a meal outside on a road.,1
+2471,A woman is riding a bike on a red bridge.,An old man is reading a book on a red bridge.,0
+2708,A boy is eating lunch at school.,A woman is playing soccer in the kitchen.,0
+1780,A dog is playing soccer in the kitchen.,A dog is swimming in the kitchen.,0
+2343,A boy is jumping on a skateboard near the beach.,A boy is swimming in the kitchen.,0
+1428,A child is reading a book on the street.,A dog is eating lunch on a red bridge.,0
+2741,A teenager is riding a bike near the beach.,"Near the beach, a teenager is cycling.",1
+1800,An old man is playing soccer near the beach.,An aged man plays football at the shore.,1
+19,A girl is jumping on a skateboard on the street.,A teenager is sleeping at school.,0
+281,An old man is reading a book in the park.,A teenager is riding a bike on a red bridge.,0
+2877,A teenager is cooking dinner in the park.,A child is jumping on a skateboard at school.,0
+1834,A dog is jumping on a skateboard on a red bridge.,A pet dog is jumping on a skateboard over a red bridge.,1
+2599,A girl is eating lunch in the kitchen.,"At home in the kitchen, a kid is eating lunch.",1
+2223,A dog is reading a book at school.,A pet dog is looking at a book in a school.,1
+2288,An old man is reading a book near the beach.,An old man is riding a bike in the park.,0
+241,A girl is sleeping on the street.,A young girl is asleep.,1
+1775,A man is jumping on a skateboard at school.,Some man is jumping on a skateboard.,1
+2042,A woman is sleeping in the park.,A woman is jumping on a skateboard in the park.,0
+787,An old man is jumping on a skateboard in the park.,"In a green park, an elderly man does a skateboard trick.",1
+2860,An old man is swimming near the beach.,An aged man is taking a swim close to the beach.,1
+637,A girl is reading a book near the beach.,A female child is reading a book near the beach.,1
+368,An old man is riding a bike on a red bridge.,An old man is sleeping on a red bridge.,0
+1009,A girl is cooking dinner in the kitchen.,A girl is reading a book in the kitchen.,0
+927,A child is eating lunch on the street.,An old man is eating lunch at school.,1
+546,A boy is cooking dinner on the street.,A boy is sleeping on the street.,0
+2491,A dog is cooking dinner in the kitchen.,A dog is reading a book in the kitchen.,0
+1586,A girl is eating lunch on the street.,A man is riding a bike at school.,0
+1898,A boy is cooking dinner on a red bridge.,A dog is cooking dinner in the kitchen.,0
+304,A woman is reading a book in the kitchen.,A woman is cooking dinner in the kitchen.,0
+536,A teenager is swimming near the beach.,A teenager is reading a book near the beach.,0
+632,A girl is cooking dinner in the kitchen.,A young girl prepares a meal in the kitchen.,1
+169,A woman is sleeping on the street.,A lady is sleeping.,1
+2851,A teenager is playing soccer on the street.,"On a city street, a teen is kicking a ball.",0
+1773,A man is eating lunch in the park.,A teenager is cooking dinner in the park.,0
+2166,A dog is eating lunch on the street.,A woman is riding a bike in the park.,0
+1601,An old man is riding a bike in the kitchen.,An aged man rides a bicycle in the kitchen.,1
+2942,A man is eating lunch in the kitchen.,A woman is eating lunch in the park.,0
+1560,A teenager is swimming in the park.,"In a green park, a teenager is taking a swim.",1
+1000,A dog is cooking dinner in the park.,A dog is making food at the park.,1
+507,A teenager is eating lunch in the kitchen.,A teenager is jumping on a skateboard in the kitchen.,0
+2549,A woman is swimming on a red bridge.,Some woman is swimming on a red bridge.,1
+1281,A child is reading a book at school.,A child is looking at a book.,1
+2326,A girl is reading a book near the beach.,A girl is eating lunch near the beach.,0
+3,A girl is swimming near the beach.,A girl is in the water close to the beach.,1
+739,A man is eating lunch at school.,A man eats food in a school.,1
+1482,A child is swimming at school.,A child swims inside the school.,1
+1185,A girl is cooking dinner near the beach.,A man is riding a bike at school.,0
+679,A woman is swimming in the kitchen.,A female is in the water at home in the kitchen.,1
+2911,A child is riding a bike near the beach.,A kid is on a bicycle by the ocean.,1
+1979,A child is jumping on a skateboard near the beach.,A child is reading a book near the beach.,0
+2885,A child is eating lunch at school.,A young child is eating lunch.,1
+1416,A man is jumping on a skateboard at school.,Some man is jumping on a skateboard at the classroom.,1
+820,A teenager is playing soccer at school.,A young person is playing a ball game inside the school.,1
+2571,A boy is eating lunch at school.,"At school, a young boy is having lunch.",1
+2503,A girl is cooking dinner at school.,A girl is playing soccer at school.,0
+243,A boy is jumping on a skateboard in the park.,A boy is playing soccer in the park.,0
+562,A woman is playing soccer near the beach.,A woman is reading a book near the beach.,0
+1673,A teenager is eating lunch near the beach.,A girl is playing soccer on the street.,0
+1877,A teenager is jumping on a skateboard in the kitchen.,"In the kitchen, a young person does a skateboard trick.",1
+750,A girl is riding a bike in the park.,A man is sleeping on the street.,0
+1466,A girl is sleeping in the kitchen.,A young girl is resting inside the kitchen.,1
+2282,A dog is jumping on a skateboard on a red bridge.,A teenager is swimming near the beach.,0
+584,A girl is swimming at school.,A girl swims at the classroom.,1
+168,A teenager is sleeping on a red bridge.,A boy is eating lunch at school.,0
+1470,A dog is swimming on a red bridge.,A dog swims on top of a bridge.,1
+2656,A child is riding a bike in the park.,A girl is eating lunch at school.,0
+1417,A dog is eating lunch near the beach.,A dog is having a meal.,1
+2545,A woman is eating lunch in the park.,A woman is swimming in the park.,0
+178,A woman is swimming on a red bridge.,"On a red bridge, a female is in the water.",1
+1056,A boy is riding a bike at school.,A male child is on a bicycle.,1
+224,A dog is riding a bike on the street.,A dog is playing soccer on the street.,0
+372,An old man is swimming on the street.,An old man is playing soccer on the street.,0
+1662,A woman is cooking dinner near the beach.,A woman is sleeping near the beach.,0
+1051,A woman is riding a bike in the park.,A woman is cycling in a green park.,1
+2583,A teenager is playing soccer on a red bridge.,A teen is playing soccer on a red bridge.,1
+1200,A child is sleeping on a red bridge.,"On a bridge, a child is sleeping.",0
+2277,A man is swimming on the street.,A man is riding a bike on the street.,0
+2175,A teenager is riding a bike in the kitchen.,A teenager is swimming in the kitchen.,1
+74,A teenager is cooking dinner in the kitchen.,A teenager prepares a meal.,1
+295,A girl is swimming near the beach.,A dog is swimming in the kitchen.,0
+2071,A child is jumping on a skateboard in the park.,A little one is jumping on a skateboard outdoors in a park.,1
+1050,A child is playing soccer near the beach.,A kid is playing a ball game close to the beach.,1
+2544,A child is jumping on a skateboard on a red bridge.,A girl is playing soccer near the beach.,0
+1492,A man is sleeping in the park.,A man is swimming in the park.,0
+657,A girl is sleeping in the park.,"Outdoors in a park, a female child is resting.",1
+130,A girl is reading a book on a red bridge.,An old man is playing soccer at school.,0
+1355,A woman is jumping on a skateboard at school.,Some woman is jumping on a skateboard.,1
+2208,A teenager is reading a book on the street.,A child is swimming on a red bridge.,0
+1549,A girl is reading a book in the kitchen.,An old man is cooking dinner near the beach.,0
+2648,A boy is jumping on a skateboard at school.,A boy is sleeping at school.,0
+2763,A woman is jumping on a skateboard at school.,A woman is reading a book at school.,0
+2832,A girl is reading a book near the beach.,A girl is reading a book close to the beach.,1
+610,A dog is playing soccer near the beach.,A dog is swimming near the beach.,0
+190,An old man is sleeping near the beach.,An old man is jumping on a skateboard near the beach.,0
+73,A girl is cooking dinner in the park.,A kid is cooking dinner in a green park.,1
+2254,A child is eating lunch at school.,A kid is having a meal.,0
+903,A woman is jumping on a skateboard in the kitchen.,A man is jumping on a skateboard in the kitchen.,0
+2113,A child is riding a bike on the street.,A dog is reading a book on the street.,1
+2041,A child is riding a bike near the beach.,A little one is riding a bike at the shore.,1
+37,A dog is reading a book on the street.,A dog is reading a book in the street.,1
+1633,A boy is cooking dinner on a red bridge.,A boy is jumping on a skateboard on a red bridge.,0
+2228,A man is sleeping on the street.,"On a city street, a man is sleeping.",1
+1935,A dog is riding a bike in the park.,A dog is reading a book in the park.,0
+416,A child is riding a bike on a red bridge.,"On a red bridge, a child is on a bicycle.",0
+434,A man is reading a book near the beach.,"Near the beach, some man is reading.",1
+197,A dog is playing soccer in the park.,A dog is reading a book in the park.,0
+296,A teenager is sleeping near the beach.,An adolescent is sleeping.,0
+932,A child is riding a bike near the beach.,A child is sleeping near the beach.,0
+465,A man is sleeping on the street.,A guy is asleep.,1
+1390,A boy is eating lunch on a red bridge.,"On top of a bridge, a male child is eating lunch.",1
+1222,A child is reading a book in the park.,A man is playing soccer near the beach.,0
+411,A dog is riding a bike on a red bridge.,A small dog is riding a bike over a red bridge.,1
+2992,A girl is riding a bike near the beach.,A boy is cooking dinner near the beach.,0
+1136,A girl is sleeping on the street.,A young girl is resting on the street.,1
+1433,A girl is sleeping on the street.,A female child is sleeping.,1
+2356,A boy is riding a bike on a red bridge.,A kid rides a bicycle over a red bridge.,1
+1386,A woman is sleeping on a red bridge.,A woman is swimming on a red bridge.,0
+2115,An old man is playing soccer in the kitchen.,An old man plays football inside the kitchen.,1
+2894,An old man is cooking dinner near the beach.,An old man cooks near the beach.,1
+1409,A woman is riding a bike in the kitchen.,A woman is playing soccer in the kitchen.,0
+211,A boy is swimming in the kitchen.,"At home in the kitchen, a male child is in the water.",1
+1712,A teenager is reading a book in the park.,A teenager is sleeping in the park.,0
+2806,A child is eating lunch in the kitchen.,An old man is cooking dinner in the kitchen.,0
+474,A man is swimming in the kitchen.,A man is swimming in the kitchen.,1
+81,A dog is cooking dinner near the beach.,A teenager is playing soccer on a red bridge.,0
+1157,A child is swimming on a red bridge.,A child is swimming.,1
+2494,A child is sleeping on a red bridge.,A child is sleeping.,1
+1911,A dog is sleeping near the beach.,A dog is swimming near the beach.,0
+478,A woman is eating lunch on a red bridge.,A woman is riding a bike on a red bridge.,0
+1756,A woman is sleeping on the street.,A lady is sleeping on the street.,1
+2986,A boy is cooking dinner on the street.,An old man is jumping on a skateboard in the park.,1
+228,A dog is reading a book on the street.,A dog is reading a book on the street.,1
+2505,A boy is jumping on a skateboard in the kitchen.,A man is swimming in the kitchen.,1
+294,A child is reading a book near the beach.,An old man is swimming on a red bridge.,0
+1741,A child is jumping on a skateboard near the beach.,An old man is jumping on a skateboard at school.,0
+2262,A man is sleeping on a red bridge.,A woman is sleeping near the beach.,0
+2422,A woman is sleeping near the beach.,A teenager is reading a book near the beach.,0
+964,A girl is playing soccer in the park.,A teenager is sleeping in the kitchen.,0
+1107,A boy is jumping on a skateboard at school.,A man is cooking dinner on a red bridge.,0
+2447,A boy is eating lunch near the beach.,A male child is eating lunch.,1
+432,A man is jumping on a skateboard on a red bridge.,A man is playing soccer on a red bridge.,0
+2126,A woman is swimming near the beach.,A man is playing soccer in the park.,0
+2393,A man is playing soccer on the street.,Some man is kicking a ball in the street.,1
+2623,A teenager is swimming in the park.,An adolescent is in the water outdoors in a park.,1
+940,A dog is eating lunch near the beach.,A dog is cooking dinner near the beach.,0
+823,A boy is eating lunch on the street.,A boy is having lunch on the street.,1
+1171,A woman is cooking dinner in the kitchen.,A female is making food.,1
+387,A boy is sleeping in the park.,A dog is eating lunch in the kitchen.,0
+751,A girl is cooking dinner at school.,A girl is playing soccer at school.,0
+1721,A child is riding a bike near the beach.,A child is swimming on the street.,0
+2969,A man is playing soccer at school.,"At the classroom, a man plays football.",1
+207,A child is eating lunch on a red bridge.,A boy is riding a bike in the park.,0
+2573,A woman is sleeping in the park.,Some woman is resting.,1
+1788,A child is jumping on a skateboard in the park.,"At the park, a young child is skateboarding.",1
+2754,A man is reading a book near the beach.,A man is eating lunch near the beach.,0
+2022,An old man is sleeping on the street.,An old man is riding a bike on the street.,0
+2786,A woman is sleeping in the kitchen.,A woman is riding a bike in the kitchen.,0
+2796,A child is jumping on a skateboard on the street.,A child is eating lunch on the street.,0
+2150,A dog is reading a book at school.,An old man is eating lunch in the park.,0
+606,A man is swimming on the street.,A man is sleeping on the street.,0
+1379,A girl is reading a book in the kitchen.,A girl is looking at a book at home in the kitchen.,1
+1156,A woman is reading a book in the kitchen.,A woman is riding a bike on a red bridge.,0
+1242,A dog is eating lunch in the park.,A dog is having lunch in the park.,1
+1210,A girl is riding a bike in the park.,A girl is riding a bike in a green park.,1
+2313,An old man is swimming in the kitchen.,"At home in the kitchen, an old man is swimming.",1
+591,A woman is cooking dinner at school.,A female is cooking dinner.,1
+1155,A boy is eating lunch at school.,"At school, a boy is having lunch.",1
+1202,An old man is sleeping in the kitchen.,"Inside the kitchen, an old man takes a nap.",1
+913,A child is riding a bike in the park.,A teenager is jumping on a skateboard near the beach.,0
+1403,An old man is swimming at school.,An elderly man is in the water at school.,1
+2405,A girl is eating lunch in the kitchen.,A dog is eating lunch on the street.,0
+1628,An old man is cooking dinner in the kitchen.,An aged man cooks.,1
+1722,A child is eating lunch on a red bridge.,A child is cooking dinner on a red bridge.,0
+2479,A girl is riding a bike near the beach.,A girl is swimming near the beach.,0
+2435,A teenager is swimming in the kitchen.,A boy is eating lunch near the beach.,0
+1848,A boy is playing soccer near the beach.,A boy is kicking a ball near the beach.,1
+2557,A girl is eating lunch in the park.,A female child eats food in the park.,1
+2927,A girl is sleeping on a red bridge.,A girl is sleeping.,1
+52,A dog is sleeping on the street.,A dog is jumping on a skateboard on the street.,1
+1837,A dog is swimming on the street.,A pet dog is swimming on the street.,1
+2897,A dog is sleeping in the kitchen.,A pet dog takes a nap.,1
+266,A boy is reading a book in the park.,A male child is looking at a book in the park.,0
+201,A child is swimming on the street.,A child is swimming.,1
+67,A dog is playing soccer at school.,A puppy plays football.,1
+1734,A girl is swimming at school.,A young girl is swimming.,1
+2408,A child is sleeping in the kitchen.,A young child is sleeping.,1
+2916,A dog is jumping on a skateboard at school.,A dog rides a skateboard.,1
+1985,A woman is sleeping near the beach.,"Near the beach, a female takes a nap.",1
+1448,A woman is swimming at school.,A woman is riding a bike at school.,0
+635,A man is playing soccer in the kitchen.,"In a kitchen, a man is playing soccer.",1
+1709,A girl is riding a bike near the beach.,A teenager is eating lunch near the beach.,0
+2984,A boy is playing soccer at school.,A male child is kicking a ball inside the school.,1
+2893,An old man is sleeping at school.,A teenager is jumping on a skateboard at school.,0
+2,A girl is jumping on a skateboard in the kitchen.,A man is eating lunch at school.,0
+1917,A child is cooking dinner in the kitchen.,A child is playing soccer in the kitchen.,0
+661,An old man is swimming in the kitchen.,An old man is sleeping in the kitchen.,0
+960,A dog is jumping on a skateboard on a red bridge.,A pet dog does a skateboard trick on a bridge.,1
+1453,A boy is playing soccer on a red bridge.,A boy is playing a ball game on top of a bridge.,1
+33,A woman is riding a bike in the kitchen.,A woman is playing soccer on the street.,0
+2501,A teenager is eating lunch on a red bridge.,An adolescent is having a meal.,1
+858,A girl is reading a book in the park.,A kid is reading a book outdoors in a park.,1
+775,A teenager is eating lunch on the street.,A boy is playing soccer at school.,0
+1809,A boy is swimming on the street.,A male child is taking a swim on a city street.,1
+2260,A girl is sleeping on a red bridge.,A young girl is sleeping on a bridge.,1
+2305,A teenager is sleeping in the kitchen.,A young person is asleep in the kitchen.,1
+2252,A girl is swimming on the street.,A girl is riding a bike on the street.,0
+1731,A boy is sleeping in the park.,A boy is jumping on a skateboard in the park.,0
+973,A girl is swimming on a red bridge.,A girl is swimming on a bridge.,1
+1071,An old man is jumping on a skateboard in the kitchen.,An old man does a skateboard trick.,1
+2512,A teenager is eating lunch on a red bridge.,"On top of a bridge, a young person eats food.",1
+11,An old man is eating lunch near the beach.,"At the shore, an old man is having lunch.",1
+2170,A man is cooking dinner near the beach.,A man is cooking dinner.,1
+531,A child is cooking dinner on the street.,A kid cooks in the street.,1
+2025,An old man is reading a book near the beach.,An old man is sleeping near the beach.,0
+761,A woman is swimming near the beach.,A lady is taking a swim near the beach.,1
+1713,A child is jumping on a skateboard in the park.,A kid does a skateboard trick at the park.,1
+2371,An old man is jumping on a skateboard at school.,An elderly man is jumping on a skateboard.,1
+1233,A woman is riding a bike near the beach.,A dog is cooking dinner on the street.,0
+1954,An old man is reading a book on the street.,An old man is swimming on the street.,0
+1268,A teenager is riding a bike in the kitchen.,"At home in the kitchen, an adolescent rides a bicycle.",0
+2029,A girl is swimming in the park.,"Outdoors in a park, a girl is swimming.",1
+32,A teenager is sleeping on a red bridge.,A teenager is eating lunch on a red bridge.,0
+1762,A girl is reading a book near the beach.,A dog is eating lunch at school.,1
+641,A woman is cooking dinner at school.,A female is cooking dinner at school.,1
+1489,A teenager is reading a book in the park.,A woman is eating lunch on the street.,0
+1015,An old man is playing soccer in the park.,An old man is reading a book in the park.,0
+2836,An old man is reading a book in the park.,An old man is reading in a green park.,1
+2350,A teenager is eating lunch on a red bridge.,A teenager is sleeping on a red bridge.,0
+1842,A boy is eating lunch on the street.,A boy is reading a book on the street.,1
+2319,A woman is eating lunch near the beach.,"At the shore, a lady is eating lunch.",1
+1282,A woman is riding a bike on a red bridge.,A woman is playing soccer on a red bridge.,0
+2635,A teenager is eating lunch in the park.,A teenager is swimming in the park.,0
+1095,A boy is playing soccer near the beach.,A child is jumping on a skateboard near the beach.,0
+16,A man is swimming in the kitchen.,"In the kitchen, a man is swimming.",1
+2689,A boy is riding a bike in the kitchen.,A kid is on a bicycle in the kitchen.,1
+2621,A woman is sleeping on a red bridge.,Some woman is sleeping over a red bridge.,1
+885,A woman is eating lunch on a red bridge.,A lady is having a meal.,1
+394,A girl is cooking dinner in the kitchen.,A girl is swimming in the kitchen.,0
+2138,An old man is cooking dinner near the beach.,An old man is making food.,1
+2677,An old man is reading a book on a red bridge.,An old man is reading on a red bridge.,1
+1590,An old man is eating lunch near the beach.,"Near the beach, an elderly man is eating lunch.",1
+803,An old man is playing soccer on a red bridge.,A girl is jumping on a skateboard on the street.,0
+2783,A man is cooking dinner in the park.,"In the park, a man is making food.",1
+947,A boy is swimming on a red bridge.,A young boy is swimming on a bridge.,1
+767,An old man is cooking dinner near the beach.,A teenager is eating lunch near the beach.,0
+1029,An old man is swimming on a red bridge.,"On a red bridge, an elderly man swims.",1
+402,A woman is playing soccer in the kitchen.,A teenager is cooking dinner in the park.,0
+2527,An old man is jumping on a skateboard on the street.,An aged man rides a skateboard.,1
+2823,A child is eating lunch near the beach.,A little one is having a meal near the beach.,1
+2370,A teenager is reading a book on the street.,A teenager is playing soccer on the street.,0
+1265,A boy is swimming in the kitchen.,A teenager is reading a book on a red bridge.,0
+1587,A boy is playing soccer in the park.,A child is jumping on a skateboard on a red bridge.,0
+245,An old man is swimming in the kitchen.,A dog is jumping on a skateboard at school.,0
+425,A woman is cooking dinner in the park.,A woman is sleeping on the street.,0
+2013,A boy is playing soccer on a red bridge.,A woman is sleeping near the beach.,0
+2504,A man is riding a bike on the street.,A man rides a bicycle.,1
+774,A boy is eating lunch in the park.,A boy is reading a book in the kitchen.,0
+895,A boy is cooking dinner on a red bridge.,A boy is swimming on a red bridge.,0
+595,A child is eating lunch on the street.,A kid is having lunch in the street.,1
+1610,A girl is riding a bike at school.,A girl is sleeping at school.,0
+2822,A child is jumping on a skateboard on the street.,A teenager is cooking dinner near the beach.,0
+2045,A woman is sleeping near the beach.,A teenager is jumping on a skateboard on the street.,1
+636,A man is sleeping on the street.,A dog is reading a book in the kitchen.,0
+1589,A boy is playing soccer in the park.,A girl is sleeping in the kitchen.,0
+1488,A child is jumping on a skateboard on a red bridge.,A child is riding a bike on a red bridge.,0
+2249,An old man is eating lunch in the park.,An aged man is having a meal in the park.,1
+13,A girl is playing soccer in the kitchen.,A girl is playing a ball game.,1
+2831,A girl is playing soccer in the kitchen.,A kid is kicking a ball in the kitchen.,1
+4,A teenager is riding a bike at school.,A young person rides a bicycle at school.,1
+446,A woman is playing soccer in the park.,Some woman is kicking a ball in the park.,1
+315,An old man is sleeping at school.,An old man is riding a bike at school.,0
+1501,A child is cooking dinner near the beach.,A child cooks.,1
+1729,A teenager is jumping on a skateboard on the street.,A dog is riding a bike in the park.,0
+832,A child is jumping on a skateboard in the park.,"In the park, a child rides a skateboard.",1
+113,A child is jumping on a skateboard in the kitchen.,A child is sleeping in the kitchen.,0
+1916,A woman is riding a bike near the beach.,A woman is cooking dinner near the beach.,0
+1060,A woman is cooking dinner at school.,A woman is playing soccer at school.,0
+1395,A girl is reading a book on the street.,A woman is eating lunch in the park.,0
+1531,An old man is riding a bike at school.,A man is sleeping on the street.,0
+1537,A boy is cooking dinner at school.,A teenager is eating lunch near the beach.,0
+2245,A woman is swimming on the street.,An old man is eating lunch at school.,0
+1959,A man is cooking dinner on a red bridge.,A male is cooking dinner.,1
+2723,A woman is eating lunch near the beach.,An old man is eating lunch on a red bridge.,0
+2748,A boy is playing soccer on the street.,A young boy is playing soccer on the street.,0
+2817,A girl is riding a bike on the street.,A boy is riding a bike near the beach.,0
+1366,An old man is swimming on a red bridge.,An old man is jumping on a skateboard on a red bridge.,0
+1382,An old man is jumping on a skateboard in the park.,A senior man rides a skateboard.,1
+1595,An old man is eating lunch on the street.,An old man is having a meal on the street.,1
+2556,An old man is reading a book on a red bridge.,A senior man is reading a book over a red bridge.,1
+2027,A boy is sleeping near the beach.,A boy is swimming near the beach.,0
+2287,A boy is reading a book at school.,A boy is swimming at school.,0
+2192,A child is swimming at school.,A child is riding a bike at school.,0
+1177,A man is reading a book on a red bridge.,Some man is reading on a bridge.,1
+1284,An old man is eating lunch on a red bridge.,An old man is playing soccer in the kitchen.,0
+1559,A teenager is reading a book near the beach.,A teenager is sleeping near the beach.,0
+1083,A man is sleeping on the street.,An old man is playing soccer on the street.,0
+1394,A boy is riding a bike on a red bridge.,"Over a red bridge, a boy is riding a bike.",1
+1975,A girl is sleeping at school.,"At school, a young girl is asleep.",1
+781,An old man is sleeping in the kitchen.,An old man is sleeping.,0
+1747,A teenager is eating lunch at school.,A teenager is riding a bike at school.,0
+1525,A girl is sleeping in the park.,"In a green park, a girl is sleeping.",1
+575,A woman is cooking dinner on a red bridge.,A woman is cooking dinner.,1
+438,A woman is sleeping in the kitchen.,A female is sleeping in a kitchen.,1
+1279,A teenager is playing soccer near the beach.,An old man is swimming in the park.,0
+663,A man is jumping on a skateboard on the street.,A boy is playing soccer on a red bridge.,0
+2085,A girl is eating lunch near the beach.,A boy is cooking dinner in the kitchen.,0
+1215,A teenager is eating lunch near the beach.,A young person is having lunch at the shore.,1
+2216,A dog is swimming near the beach.,A dog is playing soccer near the beach.,0
+843,A teenager is reading a book in the park.,A teenager is jumping on a skateboard on a red bridge.,0
+1388,An old man is eating lunch at school.,An old man is riding a bike at school.,0
+1850,A boy is riding a bike near the beach.,A girl is playing soccer on the street.,0
+260,A teenager is riding a bike on the street.,A child is sleeping on the street.,0
+2086,A girl is reading a book in the kitchen.,A young girl is reading in the kitchen.,1
+2190,A man is playing soccer at school.,"In a school, a man is playing soccer.",1
+289,An old man is sleeping in the park.,An elderly man takes a nap.,0
+2248,A teenager is swimming near the beach.,A child is eating lunch at school.,0
+1504,A girl is cooking dinner on a red bridge.,"On a red bridge, a kid prepares a meal.",1
+2744,A dog is sleeping in the park.,A child is riding a bike on a red bridge.,0
+1955,A girl is sleeping at school.,A female child is sleeping at school.,1
+1187,A girl is playing soccer on a red bridge.,A young girl is kicking a ball on a red bridge.,1
+1192,A man is sleeping near the beach.,"At the shore, a guy takes a nap.",1
+1938,A teenager is playing soccer at school.,A dog is sleeping near the beach.,0
+721,A woman is playing soccer on the street.,A man is cooking dinner on a red bridge.,0
+1987,A child is eating lunch in the park.,A kid is eating lunch in the park.,1
+2720,A dog is sleeping at school.,A dog is asleep at the classroom.,1
+1106,A woman is sleeping in the park.,A man is sleeping at school.,0
+1126,A child is riding a bike in the park.,A child rides a bicycle.,1
+2960,A woman is sleeping in the park.,A woman is cooking dinner on the street.,0
+2510,A teenager is sleeping in the park.,A teenager is playing soccer in the park.,0
+2905,An old man is cooking dinner in the kitchen.,An old man is riding a bike in the kitchen.,0
+352,A man is riding a bike in the park.,A male is riding a bike at the park.,1
+160,A boy is swimming on a red bridge.,A male child swims over a red bridge.,1
+753,A dog is playing soccer in the park.,A pet dog is playing a ball game.,1
+2563,A boy is reading a book on a red bridge.,A boy is cooking dinner on a red bridge.,0
+2107,An old man is riding a bike near the beach.,"Near the beach, an aged man is cycling.",1
+268,A boy is reading a book near the beach.,A boy is reading close to the beach.,1
+1435,A child is cooking dinner on a red bridge.,"On a bridge, a kid cooks.",1
+469,A dog is jumping on a skateboard on a red bridge.,A dog is eating lunch on a red bridge.,0
+2890,A woman is cooking dinner near the beach.,A woman is sleeping in the park.,0
+851,A man is jumping on a skateboard in the park.,A man is sleeping in the park.,0
+514,A teenager is jumping on a skateboard on a red bridge.,"On a red bridge, an adolescent is jumping on a skateboard.",1
+1550,A child is reading a book in the park.,A child reads a novel in the park.,1
+2297,A man is eating lunch on the street.,A dog is swimming on a red bridge.,0
+708,A teenager is playing soccer in the park.,A young person is playing a ball game in a green park.,1
+1769,A boy is playing soccer on a red bridge.,A young boy plays football on top of a bridge.,1
+2678,A man is jumping on a skateboard in the kitchen.,A man is reading a book in the kitchen.,1

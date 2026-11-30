@@ -1,1 +1,19 @@
 .DS_Store
+**/__pycache__/
+*.pyc
+.venv/
+
+# front
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/tsconfig.tsbuildinfo
+
+# backend
+backend/static/
+backend/data/real/
+backend/artifacts/emb_cache/
+backend/artifacts/
+# model.joblib y corpus_index.npz se suben con Git LFS (ver README)
+backend/artifacts/
