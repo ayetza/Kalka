@@ -1,14 +1,28 @@
 """Pipeline completo del bloque de ML.
 
-1. Carga y valida train/val/test.
-2. Baseline: réplica del paper.
-3. Ablación: nuestro ensamble con distintas familias de features.
-4. Evaluación en test: métricas, IC 95 % (bootstrap) y McNemar contra el baseline.
-5. Guarda el modelo final (artifacts/model.joblib) y el reporte (reports/).
+1. Carga y valida `train.csv`, `val.csv` y `test.csv`.
+2. Baseline: réplica del paper (Mutsaddi y Choudhary), salvo con `--skip-baseline`.
+3. Ablación del ensamble con cuatro familias de features:
+   solo TF-IDF, solo embeddings, TF-IDF + embeddings, y las tres con sintaxis.
+4. Evalúa en test: exactitud, precisión, recall, F1, ROC-AUC, Brier, IC 95 %
+   por bootstrap y McNemar contra la réplica del paper.
+5. Guarda el modelo final y el reporte.
 
-Uso:
-    python scripts/train.py --data-dir data/dummy --embedder lsa (Para prueba rapida)
-    python scripts/train.py --data-dir data/real  --embedder sbert:all-mpnet-base-v2
+El test solo se usa para medir. Dentro de la validación, una mitad aprende los
+pesos del ensamble y la otra calibra la probabilidad y elige el umbral. El
+modelo que se guarda es el de la última fila de la ablación (TF-IDF + embeddings
++ sintaxis) e incluye el featurizador ajustado con train.
+
+Salidas, siempre bajo `backend/`:
+  artifacts/model.joblib   {featurizer, ensemble, embedder}
+  reports/results.json      métricas, intervalos, pesos y lo reportado por el paper
+  reports/results.md        la misma tabla en markdown
+
+Las rutas de `--data-dir` se resuelven desde `backend/`. Con datos dummy el
+pipeline solo comprueba que corre; los números no significan nada.
+
+    python scripts/train.py --data-dir data/dummy --embedder lsa
+    python scripts/train.py --data-dir data/real --embedder sbert:all-mpnet-base-v2
 """
 import argparse
 import json
@@ -38,16 +52,18 @@ FINAL = "TF-IDF + embeddings + sintaxis (final)"
 
 
 def pct(x: float) -> str:
+    """Fracción en [0, 1] como porcentaje con dos decimales (``0.821`` → ``82.10%``)."""
     return f"{100 * x:.2f}%"
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--data-dir", default="data/dummy")
-    ap.add_argument("--embedder", default="lsa", help="lsa | sbert:<modelo>")
-    ap.add_argument("--threshold", default="youden", choices=["youden", "f1"])
-    ap.add_argument("--skip-baseline", action="store_true")
-    ap.add_argument("--n-boot", type=int, default=1000)
+    """Entrena, evalúa en test y escribe `artifacts/model.joblib` y `reports/`."""
+    ap = argparse.ArgumentParser(description="Entrena el ensamble de Kalka y escribe modelo y reporte.")
+    ap.add_argument("--data-dir", default="data/dummy", help="Directorio con train.csv, val.csv y test.csv, relativo a backend/.")
+    ap.add_argument("--embedder", default="lsa", help="lsa (sin internet, solo pruebas) o sbert:<modelo> de sentence-transformers.")
+    ap.add_argument("--threshold", default="youden", choices=["youden", "f1"], help="Criterio del umbral sobre la mitad de validación reservada para eso.")
+    ap.add_argument("--skip-baseline", action="store_true", help="No entrena la réplica del paper ni calcula McNemar contra ella.")
+    ap.add_argument("--n-boot", type=int, default=1000, help="Remuestras del bootstrap para el IC 95 %% de F1 y exactitud.")
     args = ap.parse_args()
 
     t0 = time.time()

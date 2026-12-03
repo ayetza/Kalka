@@ -57,15 +57,15 @@ def _paraphrase(s: int, a: int, p: int, rng: random.Random) -> str:
     act = rng.choice(ACTIONS[a][1]) if rng.random() < 0.7 else ACTIONS[a][0]
     place = rng.choice(PLACES[p][1]) if rng.random() < 0.6 else PLACES[p][0]
     style = rng.random()
-    if style < 0.25:  # oración simplificada (como "There are children present")
+    if style < 0.25:
         return f"{subj} {act}."
-    if style < 0.5:  # reordenamiento
+    if style < 0.5:
         return f"{place[0].upper()}{place[1:]}, {subj.lower()} {act}."
     return f"{subj} {act} {place}."
 
 
 def _negative(s: int, a: int, p: int, rng: random.Random) -> str:
-    if rng.random() < 0.5:  # negativo difícil: mismo sujeto y lugar, otra acción
+    if rng.random() < 0.5:
         a2 = rng.choice([i for i in range(len(ACTIONS)) if i != a])
         return f"{SUBJECTS[s][0]} {ACTIONS[a2][0]} {PLACES[p][0]}."
     s2, a2, p2 = _sentence(rng)
@@ -75,6 +75,7 @@ def _negative(s: int, a: int, p: int, rng: random.Random) -> str:
 
 
 def make_dummy(n_pairs: int = 3000, seed: int = 42) -> pd.DataFrame:
+    """Pares mitad copia y mitad no copia. Invierte el 5 % de las etiquetas."""
     rng = random.Random(seed)
     rows = []
     for i in range(n_pairs):
@@ -99,6 +100,7 @@ def split_like_sergio(df: pd.DataFrame, seed: int = 42) -> dict[str, pd.DataFram
 
 
 def write_dummy(out_dir: str | Path, n_pairs: int = 3000, seed: int = 42) -> dict[str, pd.DataFrame]:
+    """Genera los pares, los parte y escribe `train.csv`, `val.csv` y `test.csv`."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     splits = split_like_sergio(make_dummy(n_pairs, seed), seed)

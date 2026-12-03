@@ -8,7 +8,7 @@
 - Ensamble final: 0.6 BERT + 0.4 TF-IDF, umbral fijo 0.5.
 
 Nota: el SVC con kernel RBF no escala al dataset completo; se entrena con una
-submuestra (svc_max_samples). Debemos documentarlo en el reporte.
+submuestra (svc_max_samples).
 """
 from __future__ import annotations
 
@@ -28,11 +28,14 @@ _PUNCT = re.compile(r"[^\w\s]")
 
 
 def preprocess(text: str) -> str:
+    """Minúsculas, sin puntuación ni stopwords."""
     words = _PUNCT.sub(" ", text.lower()).split()
     return " ".join(w for w in words if w not in ENGLISH_STOP_WORDS)
 
 
 class PaperBaseline:
+    """Ensamble del paper con umbral fijo en 0.5. El SVC solo ve `svc_max_samples` filas."""
+
     W_BERT = 0.6
     W_TFIDF = 0.4
     TFIDF_MEMBERS = {"logreg": 0.1, "lgbm": 0.9}
@@ -60,6 +63,7 @@ class PaperBaseline:
         return Xt, Xb
 
     def fit(self, df: pd.DataFrame) -> "PaperBaseline":
+        """Ajusta el TF-IDF, el embedder si es LSA, y los cuatro clasificadores."""
         texts = [preprocess(t) for t in pd.concat([df["reference"], df["input"]])]
         self.tfidf.fit(texts)
         if not self.embedder.fitted:
@@ -75,10 +79,12 @@ class PaperBaseline:
         return self
 
     def predict_proba(self, df: pd.DataFrame) -> np.ndarray:
+        """Probabilidad de copia por par: 0.6 embeddings + 0.4 TF-IDF."""
         Xt, Xb = self._vectors(df)
         p_t = sum(w * self.tfidf_models[k].predict_proba(Xt)[:, 1] for k, w in self.TFIDF_MEMBERS.items())
         p_b = sum(w * self.bert_models[k].predict_proba(Xb)[:, 1] for k, w in self.BERT_MEMBERS.items())
         return self.W_BERT * p_b + self.W_TFIDF * p_t
 
     def predict(self, df: pd.DataFrame) -> np.ndarray:
+        """1 si la probabilidad supera 0.5."""
         return (self.predict_proba(df) > 0.5).astype(int)

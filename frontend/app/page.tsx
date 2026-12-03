@@ -1,5 +1,7 @@
 "use client";
 
+// Inicio: pegar un texto, buscarlo en el corpus o compararlo con otro, y ver
+// la probabilidad y los fragmentos que coinciden.
 import { useEffect, useRef, useState } from "react";
 import { compare, search, usingMock } from "@/lib/api";
 import type { Match, Result, Span } from "@/lib/types";
@@ -9,6 +11,7 @@ type Mode = "search" | "compare";
 const SAMPLE =
   "A man in a blue jacket is walking his dog along the beach at sunset. The committee approved the new budget after a long discussion on Tuesday. Nobody expected the rain to stop before midnight.";
 
+// Resalta los fragmentos. `spans` son offsets [inicio, fin) dentro de `text`.
 function Marked({ text, spans }: { text: string; spans: Span[] }) {
   const parts: React.ReactNode[] = [];
   let i = 0;
@@ -26,12 +29,14 @@ const DEMO_B = "Last week, a man in a blue jacket is walking his dog on the sand
 const DEMO_SHARED = "man in a blue jacket is walking his dog";
 const spanOf = (t: string, p: string): Span => [t.indexOf(p), t.indexOf(p) + p.length];
 
+// Alta desde 0.7, media desde 0.4, baja por debajo.
 function level(p: number) {
   return p >= 0.7 ? { cls: "high", label: "High probability of copying" }
     : p >= 0.4 ? { cls: "mid", label: "Partial matches" }
     : { cls: "low", label: "No clear copying" };
 }
 
+// Porcentaje global y la barra.
 function Verdict({ r }: { r: Result }) {
   const l = level(r.probability);
   const pct = Math.round(r.probability * 100);
@@ -51,6 +56,7 @@ function Verdict({ r }: { r: Result }) {
   );
 }
 
+// La oración del usuario, la fuente y el porcentaje de ese par.
 function MatchRow({ m }: { m: Match }) {
   const pct = Math.round(m.probability * 100);
   return (
@@ -68,11 +74,10 @@ function MatchRow({ m }: { m: Match }) {
   );
 }
 
+// La cara sigue al cursor. Si nadie se mueve, mira a los lados.
 function Blob({ busy }: { busy: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  // Eyes follow the pointer (mouse or finger). With no input for a moment, as on
-  // phones and tablets, they glance around on their own, smoothly.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -119,6 +124,7 @@ function Blob({ busy }: { busy: boolean }) {
   );
 }
 
+// Flor del bloque oscuro. No aporta información.
 function Petals({ size = 120 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 120 120" aria-hidden="true">
@@ -130,6 +136,7 @@ function Petals({ size = 120 }: { size?: number }) {
   );
 }
 
+// Formulario, resultados y las tarjetas de «cómo funciona».
 export default function Home() {
   const [mode, setMode] = useState<Mode>("search");
   const [a, setA] = useState("");
@@ -152,6 +159,7 @@ export default function Home() {
     });
   }, [a, b, mode]);
 
+  // `search` contra el corpus, o `compare` entre los dos textos.
   async function run(e: React.FormEvent) {
     e.preventDefault();
     if (!ready || busy) return;

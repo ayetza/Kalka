@@ -12,7 +12,7 @@ body { margin: 0; background: var(--off); color: var(--ink); font-family: var(--
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
 
-/* ---------- hero ---------- */
+/* hero */
 .hero { position: relative; background: #f1d6cc url("/images/hero-desert.jpg") center 70% / cover no-repeat; min-height: 100svh; min-height: max(100svh, 720px); overflow: hidden; display: flex; flex-direction: column; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 120px; background: linear-gradient(180deg, rgba(248,245,243,0), var(--off)); z-index: 0; }
 .nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; max-width: 1180px; width: 100%; margin: 0 auto; padding: 24px 24px 0; }
@@ -66,7 +66,7 @@ h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.8rem, 7.5vw
 .chips button.plain { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
 .note { margin: 12px 0 0; font-size: .8rem; color: #5a4f66; }
 
-/* ---------- results ---------- */
+/* results */
 .below { max-width: 1180px; margin: 0 auto; padding: 56px 24px 24px; }
 .results:empty { display: none; }
 .results { max-width: 760px; margin: 0 auto 72px; scroll-margin-top: 24px; }
@@ -96,7 +96,7 @@ mark { background: var(--lav-soft); color: inherit; border-bottom: 2px solid var
 .scan i { height: 72px; border-radius: 20px; background: linear-gradient(90deg, #eee7e3 25%, #fbf8f6 50%, #eee7e3 75%); background-size: 200% 100%; animation: sh 1.2s linear infinite; }
 @keyframes sh { to { background-position: -200% 0; } }
 
-/* ---------- bento ---------- */
+/* bento */
 .bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-areas: "big chart quote" "dark plan plan"; grid-template-rows: minmax(300px, auto) minmax(230px, auto); gap: 16px; scroll-margin-top: 24px; }
 .card { border-radius: 20px; padding: 26px; position: relative; overflow: hidden; }
 .card h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: .98; letter-spacing: -.03em; margin: 0 0 12px; }
@@ -141,7 +141,7 @@ mark { background: var(--lav-soft); color: inherit; border-bottom: 2px solid var
   .bento { grid-template-columns: 1fr; grid-template-areas: "big" "chart" "quote" "dark" "plan"; }
 }
 
-/* ---------- footer ---------- */
+/* footer */
 .foot { position: relative; margin-top: 40px; padding: 0 24px 28px; overflow: hidden; background: linear-gradient(180deg, var(--off), #f0d8cc); }
 .mark { margin: 0; text-align: center; font-family: var(--sans); font-weight: 600; font-size: clamp(6rem, 26vw, 22rem); line-height: .85; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(74, 47, 122, .45); user-select: none; padding-top: 12px; margin-bottom: -.06em; }
 .foot-links { display: flex; gap: 32px; justify-content: center; font-size: .9rem; padding-top: 36px; }
@@ -155,7 +155,7 @@ mark { background: var(--lav-soft); color: inherit; border-bottom: 2px solid var
   .gauge i { transition: none; }
 }
 
-/* ---------- mobile ---------- */
+/* mobile */
 @media (max-width: 560px) {
   .nav { padding: 18px 16px 0; }
   .brand { font-size: 1.7rem; }

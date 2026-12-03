@@ -39,11 +39,13 @@ def model_zoo(seed: int = 42) -> dict[str, dict[str, object]]:
 
 
 def youden_threshold(y: np.ndarray, p: np.ndarray) -> float:
+    """Umbral de la ROC que maximiza TPR − FPR."""
     fpr, tpr, thr = roc_curve(y, p)
     return float(np.clip(thr[np.argmax(tpr - fpr)], 0.0, 1.0))
 
 
 def f1_threshold(y: np.ndarray, p: np.ndarray) -> float:
+    """Umbral de la rejilla [0.05, 0.95] con mayor F1."""
     grid = np.linspace(0.05, 0.95, 91)
     return float(grid[np.argmax([f1_score(y, p >= t) for t in grid])])
 
@@ -105,17 +107,21 @@ class WeightedEnsemble:
         return self
 
     def predict_proba_raw(self, feats) -> np.ndarray:
+        """Promedio ponderado de los miembros, antes de la calibración de Platt."""
         w = np.array(list(self.weights.values()))
         return np.clip(self._member_probs(feats) @ w, EPS, 1 - EPS)
 
     def predict_proba(self, feats) -> np.ndarray:
+        """Probabilidad calibrada de copia."""
         raw = self.predict_proba_raw(feats)
         return self.calibrator.predict_proba(logit(raw)[:, None])[:, 1]
 
     def predict(self, feats) -> np.ndarray:
+        """1 si la probabilidad calibrada alcanza `threshold`."""
         return (self.predict_proba(feats) >= self.threshold).astype(int)
 
     def family_weights(self) -> dict[str, float]:
+        """Suma de los pesos de los miembros de cada familia."""
         out: dict[str, float] = {}
         for key, w in self.weights.items():
             fam = key.split("/")[0]

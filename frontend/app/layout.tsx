@@ -1,3 +1,4 @@
+// Layout raíz: metadatos, fuentes y el CSS global. Cada página llega en `children`.
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   description: "Check whether a text copies another one, and see where it comes from.",
 };
 
+// Envuelve todas las rutas. Figtree es la sans; Newsreader, la serif.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">

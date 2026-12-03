@@ -1,6 +1,7 @@
+// Respuestas de mentira para ver el front sin el modelo. No es la probabilidad real.
 import type { Match, Result, Span } from "./types";
 
-// Demo corpus (replaced by the backend's real corpus).
+// Corpus de demostración. Lo reemplaza el índice del backend.
 const CORPUS = [
   { label: "Corpus A", text: "A man in a blue jacket is walking his dog along the beach at sunset." },
   { label: "Corpus A", text: "Two children are playing soccer in a large green field near the school." },
@@ -9,9 +10,12 @@ const CORPUS = [
   { label: "Corpus C", text: "Researchers found that the new method improves accuracy on every benchmark." },
 ];
 
+// Corta por punto, pregunta o admiración.
 const split = (t: string) => t.match(/[^.!?]+[.!?]*/g)?.map((s) => s.trim()).filter(Boolean) ?? [];
+// Cada palabra con sus offsets de caracteres.
 const tokens = (s: string) => [...s.matchAll(/[A-Za-z']+/g)].map((m) => ({ w: m[0].toLowerCase(), a: m.index!, b: m.index! + m[0].length }));
 
+// Fragmentos de 3 o más palabras seguidas que están en ambas, y un Jaccard.
 function shared(a: string, b: string): { spansA: Span[]; spansB: Span[]; score: number } {
   const ta = tokens(a), tb = tokens(b);
   const sa = new Set(ta.map((t) => t.w)), sb = new Set(tb.map((t) => t.w));
@@ -31,6 +35,7 @@ function shared(a: string, b: string): { spansA: Span[]; spansB: Span[]; score: 
   return { spansA: runs(ta, sb), spansB: runs(tb, sa), score: inter / new Set([...sa, ...sb]).size };
 }
 
+// Si llega `other`, compara contra ese texto; si no, contra CORPUS. Tarda 700 ms a propósito.
 export async function mockAnalyze(text: string, other?: string): Promise<Result> {
   const t0 = performance.now();
   await new Promise((r) => setTimeout(r, 700));

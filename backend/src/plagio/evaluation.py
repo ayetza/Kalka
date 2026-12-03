@@ -18,6 +18,7 @@ PAPER_REPORTED = {"accuracy": 0.8204, "precision": 0.8022, "recall": 0.8532, "f1
 
 
 def metrics(y: np.ndarray, pred: np.ndarray, proba: np.ndarray | None = None) -> dict[str, float]:
+    """Exactitud, precisión, recall, F1 y matriz de confusión. Con `proba`, también ROC-AUC y Brier."""
     out = {
         "accuracy": accuracy_score(y, pred),
         "precision": precision_score(y, pred, zero_division=0),
@@ -33,6 +34,7 @@ def metrics(y: np.ndarray, pred: np.ndarray, proba: np.ndarray | None = None) ->
 
 
 def bootstrap_ci(y, pred, metric=f1_score, n_boot: int = 1000, alpha: float = 0.05, seed: int = 42) -> tuple[float, float]:
+    """Percentiles de `metric` sobre remuestras con reemplazo. Por defecto, F1 al 95 %."""
     rng = np.random.default_rng(seed)
     n = len(y)
     stats = np.empty(n_boot)

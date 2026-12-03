@@ -1,75 +1,97 @@
-# Kalka: detector de infracciones de derechos de autor en texto
+# Kalka
 
 El usuario pega un texto y Kalka le dice qué porcentaje parece copiado, qué oraciones y de dónde.
+
+El modelo vive en `backend/`. Esta página es la app completa: el front, cómo levantarla en local y cómo meterla en una imagen.
 
 ## Cómo funciona
 
 1. El texto se divide en oraciones.
-2. Cada oración se compara contra las ~150 mil oraciones originales del corpus (MIT Plagiarism
-   Detection Dataset) con similitud coseno de embeddings de Sentence-BERT → 10 candidatas.
-3. El ensamble (regresión logística, SVC, XGBoost, LightGBM) da la probabilidad calibrada de
-   copia de cada par y se queda la más alta.
-4. Si ninguna candidata supera el coseno mínimo (0.5), la oración cuenta como 0 %.
-5. Porcentaje global = promedio de las oraciones ponderado por número de palabras. Los
-   fragmentos copiados se resaltan en ambas oraciones.
+2. Cada oración se compara contra el corpus (MIT Plagiarism Detection Dataset) por similitud coseno de embeddings y se queda con 10 candidatas.
+3. El ensamble da la probabilidad calibrada de copia de cada par y se elige la más alta.
+4. Si ninguna candidata supera el coseno mínimo (0.5 con Sentence-BERT), la oración cuenta como 0 %.
+5. El porcentaje global es el promedio de las oraciones, ponderado por número de palabras. Los fragmentos copiados se resaltan en las dos.
 
-## Pasos (en este orden)
+El detalle del entrenamiento, los datos y la API está en [`backend/README.md`](backend/README.md).
+
+## Estructura
+
+```
+frontend/     Next.js. Se exporta a un sitio estático; la página corre en el navegador.
+backend/      entrenamiento, índice del corpus y FastAPI
+Dockerfile    front + API + modelo en una sola imagen, puerto 7860
+```
+
+Sin `NEXT_PUBLIC_API_URL` el front no llama al modelo: usa datos de demo (`frontend/lib/mock.ts`) y lo avisa en pantalla.
+
+## Probar solo el front
 
 ```bash
-cd backend
-source .venv/bin/activate
-# 1. Entrenar (obligatorio si cambió src/plagio/features.py)
-python scripts/train.py --data-dir data/real --embedder sbert:all-mpnet-base-v2
-# 2. Índice del corpus
-python scripts/build_index.py --data-dir data/real
-# 3. Fijar versiones: copiar en backend/requirements-api.txt lo que salga de
+cd frontend
+npm install
+npm run dev          # http://localhost:3000, en modo demo
+```
+
+## Correr con el modelo
+
+Hacen falta `backend/artifacts/model.joblib` y `backend/artifacts/corpus_index.npz`. Cómo generarlos, en el README del backend. El orden es entrenar, construir el índice y después fijar en `backend/requirements-api.txt` las versiones con las que se guardó el modelo:
+
+```bash
 pip freeze | grep -iE "^(numpy|scipy|pandas|scikit-learn|lightgbm|xgboost|joblib)=="
 ```
 
-### Probar local sin Docker (dos terminales)
+Dos terminales:
 
 ```bash
-# Terminal 1: API
-cd backend && pip install fastapi "uvicorn[standard]" && uvicorn api.main:app --reload --port 8000
-# Terminal 2: front
-cd frontend && npm install && NEXT_PUBLIC_API_URL=http://localhost:8000/api npm run dev   # http://localhost:3000
+# API
+cd backend && source .venv/bin/activate
+pip install -r requirements-api.txt
+uvicorn api.main:app --reload --port 8000
+
+# Front
+cd frontend
+# en .env.local, copiado de .env.example:
+#   NEXT_PUBLIC_API_URL=http://localhost:8000/api
+npm run dev          # http://localhost:3000
 ```
 
-### Docker
+| Método | Ruta | Entrada |
+| --- | --- | --- |
+| GET | `/api/health` | — |
+| POST | `/api/search` | `{"text"}` contra el corpus |
+| POST | `/api/compare` | `{"text_a", "text_b"}`; las oraciones de `text_b` reemplazan al corpus |
+
+## Docker
+
+Antes del build tienen que existir los dos artefactos. La imagen exporta el front, lo sirve junto con la API y descarga `all-mpnet-base-v2` durante la construcción, con PyTorch de CPU.
 
 ```bash
 docker build -t kalka .
 docker run -p 7860:7860 kalka        # http://localhost:7860
 ```
 
-## API
+Dentro del contenedor el front llama a `/api` en el mismo servidor.
 
-| Método | Ruta | Entrada | Salida |
-| --- | --- | --- | --- |
-| GET | `/api/health` | — | modelo, tamaño del corpus, umbral |
-| POST | `/api/search` | `{"text"}` | `probability`, `total_sentences`, `matches[]` (formato de `frontend/lib/types.ts`) |
-| POST | `/api/compare` | `{"text_a", "text_b"}` | igual; las oraciones de `text_b` son el corpus |
+`model.joblib` y `corpus_index.npz` son grandes. `.gitattributes` ya los marca para Git LFS. `backend/artifacts/` está en `.gitignore`, así que Docker los lee del disco; para subirlos al remoto hay que dejar de ignorar esos dos archivos.
 
-Variables de entorno opcionales: `MIN_COSINE` (0.5), `MIN_SHOW` (0.4: probabilidad mínima para
-listar una oración), `MAX_CHARS` (5000).
+## Hugging Face Spaces
 
-## Desplegar en Hugging Face Spaces (gratis)
+1. Crear un Space de tipo Docker, CPU básico.
+2. Subir el repo con los dos artefactos en Git LFS.
+3. Al inicio de este README, el encabezado que pide Spaces:
 
-1. Crear un Space de tipo **Docker** (CPU básico).
-2. Subir este repo. Los archivos grandes van con Git LFS:
-   `git lfs install && git lfs track "backend/artifacts/*.joblib" "backend/artifacts/*.npz"`.
-3. Agregar al inicio de este README el encabezado que pide Spaces:
-   ```
-   ---
-   title: Kalka
-   sdk: docker
-   app_port: 7860
-   ---
-   ```
-4. Spaces construye la imagen solo; la app queda en `https://huggingface.co/spaces/<usuario>/kalka`.
+```yaml
+---
+title: Kalka
+sdk: docker
+app_port: 7860
+---
+```
+
+Spaces construye la imagen solo. La app queda en `https://huggingface.co/spaces/<usuario>/kalka`.
 
 ## Limitaciones
 
-- El corpus son descripciones cortas de fotos en inglés (SNLI). Con ese tipo de oraciones el
-  modelo funciona bien; con textos técnicos o literarios es menos confiable.
-- El coseno mínimo de 0.5 es un valor inicial: conviene revisarlo con ejemplos reales.
+- El corpus son descripciones cortas de fotos en inglés. Con textos técnicos o literarios el modelo es menos confiable.
+- El coseno mínimo de 0.5 es un punto de partida: conviene revisarlo con ejemplos reales.
+- Los números que salen de `data/dummy` solo comprueban que el pipeline corre.

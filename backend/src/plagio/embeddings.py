@@ -19,6 +19,8 @@ from sklearn.preprocessing import Normalizer
 
 
 class LSAEmbedder:
+    """TF-IDF + SVD, sin internet. Hay que llamar a `fit` antes de `encode`."""
+
     name = "lsa"
 
     def __init__(self, dim: int = 128, seed: int = 42):
@@ -42,6 +44,9 @@ class LSAEmbedder:
 
 
 class SBERTEmbedder:
+    """Sentence-BERT. Los lotes de más de 1000 oraciones se cachean en `artifacts/emb_cache`.
+    El modelo no se guarda en el joblib: se vuelve a cargar al usarlo."""
+
     def __init__(self, model_name: str, cache_dir: str | Path = "artifacts/emb_cache", batch_size: int = 128):
         self.model_name = model_name
         self.name = f"sbert:{model_name}"
@@ -87,6 +92,7 @@ class SBERTEmbedder:
 
 
 def make_embedder(spec: str):
+    """`lsa` o `sbert:<modelo>` (por ejemplo `sbert:all-mpnet-base-v2`)."""
     if spec == "lsa":
         return LSAEmbedder()
     if spec.startswith("sbert:"):

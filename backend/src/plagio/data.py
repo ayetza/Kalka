@@ -17,10 +17,11 @@ SPLITS = ("train", "val", "test")
 
 
 class DataFormatError(ValueError):
-    pass
+    """El CSV no trae las columnas, los ids, las etiquetas o el texto esperados."""
 
 
 def validate(df: pd.DataFrame, name: str = "data") -> pd.DataFrame:
+    """Rechaza columnas faltantes, nulos, ids repetidos, etiquetas fuera de {0, 1} o texto vacío."""
     missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
     if missing:
         raise DataFormatError(f"{name}: faltan columnas {missing}")
@@ -38,6 +39,7 @@ def validate(df: pd.DataFrame, name: str = "data") -> pd.DataFrame:
 
 
 def load_split(data_dir: str | Path, split: str) -> pd.DataFrame:
+    """Lee `{split}.csv` en UTF-8 y lo valida. `split` es train, val o test."""
     path = Path(data_dir) / f"{split}.csv"
     df = pd.read_csv(path, encoding="utf-8")
     df["reference"] = df["reference"].astype(str)
@@ -47,10 +49,12 @@ def load_split(data_dir: str | Path, split: str) -> pd.DataFrame:
 
 
 def load_all(data_dir: str | Path) -> dict[str, pd.DataFrame]:
+    """Los tres splits, con llaves `train`, `val` y `test`."""
     return {s: load_split(data_dir, s) for s in SPLITS}
 
 
 def describe(splits: dict[str, pd.DataFrame]) -> str:
+    """Una línea por split: pares, copias y no copias."""
     lines = []
     for name, df in splits.items():
         counts = df["label"].value_counts().to_dict()

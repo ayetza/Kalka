@@ -1,4 +1,15 @@
-"""Construye el índice del corpus con las oraciones originales.
+"""Construye el índice del corpus que usa la API en `POST /api/search`.
+
+Lee la columna `reference` de `train.csv`, `val.csv` y `test.csv`, y guarda las
+oraciones únicas (sin vacías) junto con su embedding L2-normalizado en un `.npz`.
+El embedder sale del modelo ya entrenado, así que el índice y `model.joblib`
+quedan en el mismo espacio. Hay que volver a construirlo si cambia el embedder
+o el corpus.
+
+Las rutas se resuelven desde `backend/`, no desde el directorio de trabajo:
+
+    python scripts/build_index.py --data-dir data/real
+    python scripts/build_index.py --data-dir data/dummy --model artifacts/model.joblib --out artifacts/corpus_index.npz
 """
 import argparse
 import sys
@@ -15,10 +26,10 @@ from plagio.data import load_all  # noqa: E402
 from plagio.search import build_index  # noqa: E402
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--data-dir", default="data/dummy")
-    ap.add_argument("--model", default="artifacts/model.joblib")
-    ap.add_argument("--out", default="artifacts/corpus_index.npz")
+    ap = argparse.ArgumentParser(description="Índice de oraciones originales para la búsqueda en el corpus.")
+    ap.add_argument("--data-dir", default="data/dummy", help="Directorio con train.csv, val.csv y test.csv, relativo a backend/.")
+    ap.add_argument("--model", default="artifacts/model.joblib", help="Modelo del que se toma el embedder, relativo a backend/.")
+    ap.add_argument("--out", default="artifacts/corpus_index.npz", help="Ruta del .npz de salida, relativa a backend/.")
     args = ap.parse_args()
 
     t0 = time.time()

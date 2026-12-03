@@ -25,6 +25,7 @@ _WORD = re.compile(r"[A-Za-z0-9']+")
 
 
 def split_sentences(text: str, max_sentences: int = 60) -> list[str]:
+    """Corta por punto, signo de pregunta, admiración o salto de línea. Descarta las de una palabra."""
     parts = [m.group(0).strip() for m in _SENT.finditer(text or "")]
     return [s for s in parts if len(_WORD.findall(s)) >= 2][:max_sentences]
 
@@ -51,6 +52,7 @@ def copied_spans(a: str, b: str, min_words: int = 2) -> tuple[list[list[int]], l
 
 
 def build_index(sentences: list[str], embedder, out_path: str | Path, batch: int = 4096) -> Path:
+    """Oraciones únicas y sus embeddings normalizados, comprimidos en float16."""
     sentences = sorted(set(s.strip() for s in sentences if isinstance(s, str) and s.strip()))
     chunks = [embedder.encode(sentences[i : i + batch]) for i in range(0, len(sentences), batch)]
     emb = np.vstack(chunks).astype(np.float32)
@@ -62,6 +64,8 @@ def build_index(sentences: list[str], embedder, out_path: str | Path, batch: int
 
 
 class Searcher:
+    """Modelo entrenado más el índice del corpus."""
+
     def __init__(self, model_path: str | Path, index_path: str | Path, min_cosine: float | None = None,
                  corpus_label: str = "MIT Plagiarism Detection Dataset"):
         bundle = joblib.load(model_path)

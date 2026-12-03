@@ -57,6 +57,8 @@ def _lexical(refs: list[str], inps: list[str]) -> np.ndarray:
 
 
 class PairFeaturizer:
+    """Vectoriza pares `(reference, input)` en las familias `tfidf`, `emb` y `syntax`."""
+
     def __init__(self, embedder: str = "lsa", svd_dim: int = 128, seed: int = 42):
         self.embedder_spec = embedder
         self.svd_dim = svd_dim
@@ -73,6 +75,7 @@ class PairFeaturizer:
 
     # ajuste (solo con train)
     def fit(self, df: pd.DataFrame) -> "PairFeaturizer":
+        """Ajusta TF-IDF, las SVD y, si es LSA, el embedder. Solo con train."""
         texts = pd.concat([df["reference"], df["input"]]).tolist()
         Xw = self.word_vec.fit_transform(texts)
         Xc = self.char_vec.fit_transform(texts)
@@ -84,6 +87,7 @@ class PairFeaturizer:
 
     # transformación
     def transform(self, refs: list[str], inps: list[str]) -> dict[str, np.ndarray]:
+        """Una matriz por familia, con `refs[i]` emparejado a `inps[i]`."""
         n = len(refs)
         Wr, Wi = self.word_vec.transform(refs), self.word_vec.transform(inps)
         Cr, Ci = self.char_vec.transform(refs), self.char_vec.transform(inps)
@@ -113,8 +117,10 @@ class PairFeaturizer:
         }
 
     def transform_df(self, df: pd.DataFrame) -> dict[str, np.ndarray]:
+        """`transform` leyendo las columnas `reference` e `input`."""
         return self.transform(df["reference"].tolist(), df["input"].tolist())
 
     @staticmethod
     def syntax_feature_names() -> list[str]:
+        """Nombres de las columnas de la familia `syntax`, en el orden de la matriz."""
         return SCALAR_NAMES + SYNTAX_KEYS

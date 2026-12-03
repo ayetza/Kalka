@@ -1,81 +1,120 @@
-# Bloque de ML: detector de infracciones de derechos de autor en texto
+# Backend de Kalka
 
-Responsable: Alberto. Clasifica pares de oraciones (`reference`, `input`) como copia (1) o no copia (0)
-y devuelve una probabilidad calibrada.
+Clasifica pares de oraciones (`reference`, `input`) como copia o no copia y devuelve una
+probabilidad calibrada. Con el modelo entrenado y el índice del corpus, la API compara un
+texto contra el corpus o contra otro texto.
+
+La app completa (front, Docker y el despliegue) está en el README de la raíz.
 
 ## Estructura
 
 ```
 src/plagio/
-  data.py             carga y valida el formato acordado con Sergio
+  data.py             carga y valida train.csv, val.csv y test.csv
   dummy.py            datos de prueba con el mismo formato
-  syntax_features.py  DUMMY: aquí va la función real de Sergio
-  embeddings.py       Sentence-BERT (con caché) o sustituto "lsa" sin internet
-  features.py         features de pares: |A-B|, A*B, coseno, Jaccard, sintaxis
+  syntax_features.py  DUMMY: aquí va la función real de sintaxis
+  embeddings.py       Sentence-BERT (con caché) o el sustituto lsa
+  features.py         features de pares: A-B, A*B, coseno, Jaccard, sintaxis
   baseline.py         réplica del sistema del paper
   models.py           clasificadores, ensamble ponderado, calibración y umbral
   evaluation.py       métricas, bootstrap y McNemar
-  predict.py          predict(reference, input) para un par de oraciones
+  predict.py          predict(reference, input) para un par
   search.py           texto contra el corpus: candidatas, probabilidad y fragmentos
 scripts/
   make_dummy_data.py  genera data/dummy/
-  train.py            pipeline completo + reporte
+  train.py            entrena, evalúa en test y escribe el reporte
   build_index.py      índice del corpus para la búsqueda
+api/main.py           FastAPI
 ```
 
-## Uso
+## Instalación
 
 ```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+pip install -r requirements-api.txt   # solo si se va a levantar la API
+```
 
-# 1. Prueba con datos dummy (sin internet, ~1 min)
+`requirements.txt` fija mínimos para entrenar. `requirements-api.txt` fija las versiones
+con las que se sirvió el modelo.
+
+## Entrenar
+
+Hay que ejecutarlo desde `backend/`. `train.py` y `build_index.py` resuelven las rutas
+desde esta carpeta. `make_dummy_data.py` escribe donde se le indique, relativo al
+directorio de trabajo.
+
+```bash
+# Prueba de que el pipeline corre (sin internet, ~1 min). Los números no significan nada.
 python scripts/make_dummy_data.py
 python scripts/train.py --data-dir data/dummy --embedder lsa
+python scripts/build_index.py --data-dir data/dummy
 
-# 2. Con los datos reales de Sergio (ponerlos en data/real/)
+# Datos reales
 python scripts/train.py --data-dir data/real --embedder sbert:all-mpnet-base-v2
+python scripts/build_index.py --data-dir data/real
 ```
 
-Salidas: `artifacts/model.joblib` (modelo final) y `reports/results.md` / `results.json`
-(tabla de ablación, IC 95 %, McNemar contra el paper).
+Hay que volver a entrenar si cambia `features.py`, y volver a construir el índice si cambia
+el embedder o el corpus. El índice usa el embedder guardado en el modelo.
 
-## Cuando lleguen las cosas de Sergio
+Opciones útiles de `train.py`: `--threshold youden|f1`, `--skip-baseline` y `--n-boot`
+(remuestras del intervalo de confianza; por defecto 1000).
 
-1. **Datos:** copiar `train.csv`, `val.csv` y `test.csv` a `data/real/`. Si el formato no
-   coincide, `data.py` dice exactamente qué está mal.
-2. **Features sintácticas:** reemplazar `src/plagio/syntax_features.py` por su archivo. Solo
-   debe respetar `extract_syntax_features(reference, input) -> dict[str, float]` y la lista
-   `SYNTAX_KEYS` con sus llaves.
+## Salidas
 
-## Para Ayetza
+- `artifacts/model.joblib`: featurizador, ensamble y nombre del embedder. El modelo guardado
+  es el de TF-IDF + embeddings + sintaxis.
+- `artifacts/corpus_index.npz`: oraciones `reference` únicas y sus embeddings.
+- `reports/results.md` y `reports/results.json`: tabla de ablación en test, IC 95 % y
+  McNemar contra la réplica del paper.
 
-```python
+El test solo se mide al final. De la validación, una mitad aprende los pesos del ensamble
+y la otra calibra la probabilidad y elige el umbral.
+
+## API
+
+```bash
+uvicorn api.main:app --reload --port 8000
+```
+
+| Método | Ruta | Entrada | Salida |
+| --- | --- | --- | --- |
+| GET | `/api/health` | — | embedder, tamaño del corpus, umbral, coseno mínimo |
+| POST | `/api/search` | `{"text"}` | probabilidad global y `matches[]` contra el corpus |
+| POST | `/api/compare` | `{"text_a", "text_b"}` | igual; las oraciones de `text_b` reemplazan al corpus |
+
+Un texto de más de 5000 caracteres responde 413. Variables de entorno opcionales:
+`MODEL_PATH`, `INDEX_PATH`, `STATIC_DIR`, `MAX_CHARS` (5000), `MIN_COSINE` (0.5 con
+Sentence-BERT, 0 con LSA) y `MIN_SHOW` (0.4, probabilidad mínima para listar una oración).
+
+## Predecir un par
+
+```bash
+PYTHONPATH=src python -c "
 from plagio.predict import predict
-predict("A boy is skateboarding on a bridge.", "A kid rides a skateboard on a bridge.")
-# {'probability': 0.99, 'is_copy': True, 'threshold': 0.88}
+print(predict('A boy is skateboarding.', 'A kid rides a skateboard.'))
+"
+# {'probability': ..., 'is_copy': True o False, 'threshold': ...}
 ```
 
-Con `sbert:` el servidor necesita `sentence-transformers` y descarga el modelo la primera vez.
+Con `sbert:` hace falta `sentence-transformers`. La primera vez descarga el modelo.
 
-## App completa
+## Datos y sintaxis externos
 
-La búsqueda en el corpus (`src/plagio/search.py`), la API (`api/main.py`) y el Docker se
-explican en el README de la raíz del repo.
+1. Copiar `train.csv`, `val.csv` y `test.csv` a `data/real/`. Columnas: `id`, `reference`,
+   `input`, `label` (1 = copia, 0 = no copia), en UTF-8 y con encabezado. Si algo no coincide,
+   `data.py` dice qué está mal.
+2. Reemplazar `src/plagio/syntax_features.py`. Tiene que conservar
+   `extract_syntax_features(reference, input) -> dict[str, float]` y la lista `SYNTAX_KEYS`.
 
-## Notas importantes
+## Notas
 
-- **Los resultados con datos dummy no significan nada**: solo prueban que todo corre.
-- **Sentence-BERT en CPU es lento** con ~367 mil pares (~734 mil oraciones). Correr la primera
-  vez en Colab con GPU; los embeddings quedan en `artifacts/emb_cache/`.
-- **SVC del baseline**: el SVC con kernel RBF no escala al dataset completo, así que se entrena
-  con una submuestra de 20 mil pares (`svc_max_samples`). En nuestro ensamble usamos
-  LinearSVC calibrado. Mencionarlo en el reporte.
-- **Validación**: la mitad A aprende los pesos del ensamble y la mitad B calibra la probabilidad
-  y elige el umbral (ROC/Youden). El test solo se usa al final.
-
-## Pendientes (con datos reales)
-
-- [ ] Ajustar hiperparámetros (`model_zoo` en `models.py`), por ejemplo con `RandomizedSearchCV`.
-- [ ] Comparar `--threshold youden` contra `--threshold f1`.
-- [ ] Ablación de cada feature sintáctica por separado (sintaxis vs. sinónimos).
-- [ ] Gráficas para el reporte: curva ROC y curva de calibración.
+- Sentence-BERT en CPU es lento con el dataset completo (~367 mil pares). Conviene la primera
+  pasada en GPU; los embeddings quedan en `artifacts/emb_cache/`.
+- El SVC con kernel RBF de la réplica del paper no escala: se entrena con 20 mil pares.
+  El ensamble propio usa LinearSVC calibrado.
+- El corpus real son descripciones cortas de fotos en inglés. Fuera de ese tipo de oración
+  el modelo es menos confiable, y el coseno mínimo de 0.5 es un valor inicial.
